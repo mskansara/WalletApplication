@@ -1,11 +1,14 @@
 #include <iostream>
 #include <sqlite3.h>
 using namespace std;
+#include "connection.h"
 
-sqlite3 *db;
+using namespace connection;
+
 const char *filename = "walletapplicationdb.sqlite3";
+sqlite3 *db;
 
-bool openDB(const char *filename, sqlite3 **database)
+bool sqliteconnection::openDB(const char *filename, sqlite3 **database)
 {
     int rc = sqlite3_open(filename, database);
     if (rc == SQLITE_OK)
@@ -20,7 +23,7 @@ bool openDB(const char *filename, sqlite3 **database)
     }
 }
 
-void createTable()
+void sqliteconnection::createTable()
 {
     string sql = "CREATE TABLE customer("
                  "ID INT PRIMARY KEY     NOT NULL, "
@@ -47,23 +50,4 @@ void createTable()
         }
         sqlite3_close(db);
     }
-}
-
-void createAccount();
-void login();
-void deleteAccount();
-void findCustomerByAccountNumber(string accountNumber);
-void depositMoney(float amount);
-void sendMoney(string receiver, string sender, float amount);
-void checkBalance();
-
-int main()
-{
-
-    // openDB(filename, &db);
-    createTable();
-
-    // Don't forget to close the database when done
-
-    return 0;
 }

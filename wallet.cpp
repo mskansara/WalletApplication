@@ -2,6 +2,10 @@
 #include <map>
 #include <array>
 #include <typeinfo>
+#include "connection.h"
+#include <sqlite3.h>
+
+using namespace connection;
 
 using namespace std;
 
@@ -126,9 +130,13 @@ public:
     }
 };
 
-int main()
+int main(int argc, char **argv)
 {
-
+    sqliteconnection sqlconnect;
+    const char *filename = "walletapplicationdb.sqlite3";
+    sqlite3 *db;
+    bool connectDB = sqlconnect.openDB(filename, &db);
+    cout << "Connection to database - " << connectDB;
     int option;
     int pin;
     cout << "Welcome to the banking application" << endl;
